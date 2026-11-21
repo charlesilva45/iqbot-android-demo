@@ -47,7 +47,7 @@ jobs:
           grep -Fq 'DEMONSTRAÇÃO ALEATÓRIA (NÃO É A ESTRATÉGIA)' "$UI"
           grep -Fq 'derivBot 1.0' "$UI"
           grep -Fq 'integração com IQ Option e Deriv suspensa' "$UI"
-          if grep -Eq 'Intent.ACTION_VIEW|iqoption\\.com|https://api\\.deriv' "$UI"; then echo 'Broker access must remain disabled'; exit 1; fi
+          if grep -Eq 'Intent.ACTION_VIEW|iqoption\.com|https://api\.deriv' "$UI"; then echo 'Broker access must remain disabled'; exit 1; fi
           grep -Fq 'startForegroundService(service)' app/src/main/java/com/iqbot/demo/BacktestActivity.java
           grep -Fq 'StrategyEngine.backtestWithRiskFloor(input' app/src/main/java/com/iqbot/demo/ReplayService.java
           grep -Fq 'setAction(STOP)' app/src/main/java/com/iqbot/demo/ReplayService.java
