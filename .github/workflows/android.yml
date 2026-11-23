@@ -24,6 +24,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Run Gradle unit tests before packaging
+        run: gradle test --no-daemon
       - name: Verify pure Java strategy tests before packaging
         shell: bash
         run: |
@@ -91,6 +93,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: derivbot-1.0-ci-diagnostics
+          retention-days: 7
           if-no-files-found: warn
           path: |
             strategy-test-results.txt
@@ -103,6 +106,7 @@ jobs:
         if: success()
         with:
           name: derivbot-1.0-offline-debug-apk
+          retention-days: 7
           if-no-files-found: error
           path: |
             app/build/outputs/apk/debug/*.apk
