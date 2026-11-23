@@ -65,7 +65,7 @@ public final class ReplayService extends Service {
         publish("Lendo a série de candles…", "", true);
 
         PowerManager power = getSystemService(PowerManager.class);
-        wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "IQBot:offlineReplay");
+        wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "derivBot:offlineReplay");
         wakeLock.acquire(TIME_LIMIT_MS);
         main.postDelayed(() -> finish("Simulação interrompida por tempo limite.", ""), TIME_LIMIT_MS);
         worker = Executors.newSingleThreadExecutor();
@@ -154,7 +154,7 @@ public final class ReplayService extends Service {
         PendingIntent stop = PendingIntent.getService(this, 1, new Intent(this, ReplayService.class).setAction(STOP), flags);
         return new Notification.Builder(this, CHANNEL)
                 .setSmallIcon(android.R.drawable.ic_media_play)
-                .setContentTitle("IQBot · simulação offline")
+                .setContentTitle("derivBot · simulação offline")
                 .setContentText(text)
                 .setContentIntent(screen)
                 .setOnlyAlertOnce(true)
