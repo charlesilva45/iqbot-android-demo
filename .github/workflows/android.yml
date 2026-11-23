@@ -102,6 +102,9 @@ jobs:
             apk-signature.txt
             apk-permissions.txt
             android-test-results.txt
+            android-logcat.txt
+            android-processes.txt
+            android-services.txt
       - uses: actions/upload-artifact@v4
         if: success()
         with:
@@ -116,3 +119,6 @@ jobs:
             apk-permissions.txt
             strategy-test-results.txt
             android-test-results.txt
+            android-logcat.txt
+            android-processes.txt
+            android-services.txt
